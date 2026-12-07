@@ -10,4 +10,8 @@ Code samples and images accompanying my AI foundation blog posts.
 | `blog-4` | YOLO26 on Apple Silicon |
 | `blog-5` | Region proposals / R-CNN on a construction-site dataset |
 
-Each folder is self-contained. Install the packages used by a given script (for example `torch`, `matplotlib`, `ultralytics`, `opencv-python`, `datasets`) before running it.
+Each folder is self-contained. Install all dependencies once with:
+
+```bash
+pip install -r requirements.txt
+```

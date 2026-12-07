@@ -1,0 +1,24 @@
+# Python dependencies for the AI Foundation blog code samples.
+# Install with:  pip install -r requirements.txt
+
+# Core numeric / ML
+numpy==2.5.4
+pandas==3.0.6
+scipy==1.18.1
+torch==2.14.1
+torchvision==0.29.2
+
+# Plotting / images
+matplotlib==3.11.2
+pillow==12.3.0
+
+# Datasets / model hubs
+datasets==5.1.0
+huggingface_hub==2.2.0
+
+# Vision / detection (blog-4, blog-5)
+ultralytics==8.4.223
+opencv-contrib-python==5.1.0.95
+
+# Utilities
+tqdm==4.70.1
