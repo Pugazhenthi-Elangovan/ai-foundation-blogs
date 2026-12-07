@@ -4,7 +4,7 @@ from pathlib import Path
 import torch
 from torch import nn
 
-path = Path("MNIST_dataset.pkl")
+path = Path("data/MNIST_dataset.pkl")
 
 with path.open("rb") as f:
     data = pickle.load(f, encoding="latin1")

@@ -12,5 +12,7 @@ venv/
 *.pt
 *.pth
 *.onnx
-/data/
+/data/*
+!/data/
+!/data/MNIST_dataset.pkl
 /datasets/
