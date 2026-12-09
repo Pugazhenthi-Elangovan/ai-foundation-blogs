@@ -6,10 +6,10 @@ from tqdm import tqdm
 
 # 1. Load dataset and sample 300 training images
 hf_dataset = load_dataset("LouisChen15/ConstructionSite", split="train")
-subset = hf_dataset.select(range(300))
+subset = hf_dataset.shuffle(seed=42).select(range(300))
 
 # 2. Selective Search helper function
-def generate_selective_search_proposals(pil_image, max_proposals=2000, min_size=20):
+def generate_selective_search_proposals(pil_image, max_proposals=700, min_size=20):
     # Convert PIL RGB to OpenCV BGR
     img_bgr = cv2.cvtColor(np.array(pil_image.convert("RGB")), cv2.COLOR_RGB2BGR)
     orig_h, orig_w = img_bgr.shape[:2]

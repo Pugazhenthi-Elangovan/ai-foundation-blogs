@@ -7,8 +7,8 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 
-login(token=os.environ["HF_TOKEN"])
-print(whoami())
+#login(token=os.environ["HF_TOKEN"])
+#print(whoami())
 
 """
 @article{chen2026largepretrainedvisionlanguage,
@@ -50,13 +50,23 @@ for attr in attributes:
 def visualize_sample(split="test", index=0):
     sample = dataset[split][index]
     img = sample["image"]
+    print(sample)
     width, height = img.size
-    fig, ax = plt.subplots(1, figsize=(10, 8))
-    ax.imshow(img)
+    #fig, (ax_original, ax_boxes) = plt.subplots(1, 2, figsize=(18, 8))
+    fig, (ax_boxes, ax_boxes2) = plt.subplots(1, 2, figsize=(18, 8))
+    #fig, ax_boxes = plt.subplots(1, 1, figsize=(18, 8))
 
-    def draw_boxes(boxes, color, label):
+    # Left: the original image, unchanged.
+    #ax_original.imshow(img)
+    #ax_original.set_title("Label - Excavator")
+    #ax_original.axis("off")
+
+    # Right: the same image with bounding boxes drawn.
+    ax_boxes.imshow(img)
+
+    def draw_boxes(ax, boxes, color, label):
         if not boxes: return
-        for box in boxes:
+        for i, box in enumerate(boxes):
             xmin, ymin, xmax, ymax = box
             rect = patches.Rectangle(
                 (xmin * width, ymin * height), (xmax - xmin) * width, (ymax - ymin) * height,
@@ -66,10 +76,20 @@ def visualize_sample(split="test", index=0):
             ax.text(xmin * width, ymin * height - 5, label, color="white", fontsize=9, fontweight="bold",
                     bbox=dict(facecolor=color, alpha=0.7, edgecolor="none", pad=1))
 
-    draw_boxes(sample["excavator"], "blue", "Excavator")
-    draw_boxes(sample["rebar"], "orange", "Rebar")
-    draw_boxes(sample["worker_with_white_hard_hat"], "green", "White Hard Hat")
-    plt.axis("off")
+    draw_boxes(ax_boxes, sample["excavator"], "blue", "Excavator")
+    draw_boxes(ax_boxes, sample["rebar"], "orange", "Rebar")
+    #draw_boxes(ax_boxes, sample["worker_with_white_hard_hat"], "green", "White Hard Hat")
+    ax_boxes.set_title("Multiple Instance")
+    ax_boxes.axis("off")
+
+    ax_boxes2.imshow(img)
+    draw_boxes(ax_boxes2, sample["excavator"], "blue", "Excavator")
+    draw_boxes(ax_boxes2, sample["rebar"], "orange", "Rebar")
+    draw_boxes(ax_boxes2, sample["worker_with_white_hard_hat"], "green", "White Hard Hat")
+    ax_boxes2.set_title("Multiple Instance of all Objects")
+    ax_boxes2.axis("off")
+
+    plt.tight_layout()
     plt.show()
 
 visualize_sample("train", 3)

@@ -7,6 +7,7 @@ pandas==3.0.6
 scipy==1.18.1
 torch==2.14.1
 torchvision==0.29.2
+scikit-learn==1.9.1
 
 # Plotting / images
 matplotlib==3.11.2
