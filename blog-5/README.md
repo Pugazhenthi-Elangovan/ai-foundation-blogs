@@ -11,6 +11,40 @@ A small R-CNN pipeline for detecting construction-site objects:
 
 *Image from `training/create_region_proposal.py`: Ground Truth | Selective Search proposals | Merged proposals.*
 
+## Setup
+
+Install dependencies from the repo root:
+
+```bash
+pip install -r requirements.txt
+```
+
+### Hugging Face login
+
+The dataset is downloaded with `datasets.load_dataset(...)` on the first run, so you
+must be authenticated with Hugging Face before running any script.
+
+1. Create a **read** token at <https://huggingface.co/settings/tokens>.
+2. If the dataset is gated, open the
+   [dataset page](https://huggingface.co/datasets/LouisChen15/ConstructionSite) and
+   accept its terms.
+
+Then log in with one of these:
+
+```bash
+# Option A — interactive CLI (stores the token locally)
+hf auth login
+
+# Option B — token from an environment variable (no prompts, good for CI)
+export HF_TOKEN=hf_xxxxxxxxxxxxxxxxxxxx
+```
+
+> Older `huggingface_hub` versions use `huggingface-cli login` instead of
+> `hf auth login`.
+
+Once logged in, the dataset is cached locally (typically `~/.cache/huggingface`) and
+reused on later runs. No token is ever hardcoded in the scripts.
+
 ## Dataset
 
 - [`LouisChen15/ConstructionSite`](https://huggingface.co/datasets/LouisChen15/ConstructionSite) (`train` split, shuffled with `seed=42`, first **300** images).
