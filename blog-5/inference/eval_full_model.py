@@ -13,8 +13,8 @@ sys.path.append(
     os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "training")
 )
 
-from ..training.create_region_proposal import RCNNConstructionDataset, RCNNRegionDataset
-from ..training.train_svm_n_bbox import extract_fc7, extract_pool5
+from create_region_proposal import RCNNConstructionDataset, RCNNRegionDataset
+from train_svm_n_bbox import extract_fc7, extract_pool5
 import joblib  # Not needed for this combined checkpoint
 
 device = torch.device(

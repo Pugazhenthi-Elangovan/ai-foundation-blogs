@@ -19,7 +19,7 @@ sys.path.append(
     os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "training")
 )
 
-from ..training.train_svm_n_bbox import extract_fc7, extract_pool5
+from train_svm_n_bbox import extract_fc7, extract_pool5
 
 
 # --------------------------------------------------
